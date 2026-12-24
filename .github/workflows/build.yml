@@ -21,8 +21,13 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Install Gradle
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gradle
+
+      - name: Generate Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.11
 
       - name: Build mod with Gradle
         run: ./gradlew build
